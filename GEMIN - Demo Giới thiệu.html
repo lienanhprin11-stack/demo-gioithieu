@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GEMIN — Giới thiệu doanh nghiệp</title>
+<meta name="description" content="Giới thiệu GEMIN - nền tảng học tập trực tuyến dành cho giáo viên chuyên nghiệp, nhà giáo dục và tổ chức giáo dục: sứ mệnh, tầm nhìn, giá trị cốt lõi, triết lý học tập, đội ngũ và đối tác." />
+<meta property="og:title" content="GEMIN - Giới thiệu doanh nghiệp" />
+<meta property="og:description" content="Nền tảng học tập trực tuyến cao cấp dành cho giáo viên chuyên nghiệp." />
+<meta property="og:type" content="website" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"GEMIN","description":"Nền tảng học tập trực tuyến dành cho giáo viên chuyên nghiệp, nhà giáo dục và tổ chức giáo dục.","audience":"Teachers, Educators, Educational Organizations"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101828; --muted:#667085; --line:#EAECF0; --bg:#F8FAFC; --white:#fff;
+    --brand:#1B365D; --brand-2:#294B7A; --blue:#2563EB; --gold:#D6A756;
+    --soft:#EEF4FF; --navy:#0B1220; --gold-soft:#FBF1DE;
+    --r-xl:32px; --r-lg:24px; --r-md:18px; --r-sm:12px;
+    --ease:cubic-bezier(.22,.68,.32,1);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; font-family:'Inter',Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{ text-decoration:none; color:inherit; }
+  img,svg{ max-width:100%; display:block; }
+  .container{ width:min(1180px,92vw); margin:auto; }
+
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outline-offset:3px; border-radius:6px; }
+  @media (prefers-reduced-motion:reduce){
+    *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s var(--ease), transform .6s var(--ease); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .d1{ transition-delay:.08s; } .d2{ transition-delay:.16s; } .d3{ transition-delay:.24s; } .d4{ transition-delay:.32s; } .d5{ transition-delay:.4s; } .d6{ transition-delay:.48s; }
+
+  /* ---------- nav ---------- */
+  .nav{ position:sticky; top:0; z-index:50; background:rgba(255,255,255,.9); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  .nav-inner{ height:78px; display:flex; align-items:center; justify-content:space-between; }
+  .logo{ font-weight:900; font-size:26px; letter-spacing:-1px; color:var(--brand); }
+  .logo span{ color:var(--gold); }
+  .menu{ display:flex; gap:30px; color:#344054; font-weight:650; font-size:15px; }
+  .menu a{ position:relative; padding:4px 0; transition:color .2s; }
+  .menu a::after{ content:""; position:absolute; left:0; bottom:-3px; width:0; height:2px; background:var(--blue); border-radius:2px; transition:width .25s var(--ease); }
+  .menu a:hover{ color:var(--brand); }
+  .menu a:hover::after{ width:100%; }
+  .menu a.active{ color:var(--blue); }
+  .menu a.active::after{ width:100%; }
+  .actions{ display:flex; gap:12px; align-items:center; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 24px; border-radius:999px; font-weight:800; font-size:14.5px; border:1px solid transparent; transition:.25s var(--ease); cursor:pointer; white-space:nowrap; }
+  .btn-primary{ background:var(--brand); color:#fff; }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -10px rgba(27,54,93,.35); background:var(--brand-2); }
+  .btn-ghost{ background:#fff; border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--brand); color:var(--brand); }
+  .btn-white{ background:#fff; color:var(--brand); }
+  .btn-white:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -10px rgba(0,0,0,.25); }
+  .menu-toggle{ display:none; background:none; border:none; }
+  .mobile-menu{ display:none; flex-direction:column; gap:4px; padding:14px 0 20px; border-top:1px solid var(--line); }
+  .mobile-menu a{ padding:12px 4px; font-weight:650; color:#344054; border-bottom:1px solid var(--line); }
+  .mobile-menu a.active{ color:var(--blue); }
+  .mobile-menu.open{ display:flex; }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:84px 0 70px; background:radial-gradient(circle at 85% 8%,#DBEAFE 0,transparent 32%),linear-gradient(180deg,#fff,#F8FAFC); }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:60px; align-items:center; }
+  .eyebrow{ color:var(--blue); font-weight:900; letter-spacing:.08em; text-transform:uppercase; font-size:13px; display:flex; align-items:center; gap:8px; }
+  .eyebrow .sq{ width:7px; height:7px; border-radius:2px; background:var(--gold); display:inline-block; }
+  .h1{ font-size:52px; line-height:1.1; margin:16px 0 22px; letter-spacing:-2px; font-weight:800; color:var(--ink); }
+  .lead{ font-size:18.5px; color:var(--muted); max-width:560px; }
+  .hero-actions{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; align-items:center; }
+  .trust-note{ display:flex; align-items:center; gap:10px; margin-top:34px; font-size:13.5px; color:var(--muted); font-weight:600; }
+  .trust-note .avatars{ display:flex; }
+  .trust-note .avatars span{ width:26px; height:26px; border-radius:50%; border:2px solid #fff; background:linear-gradient(135deg,#DBEAFE,#FDF2D0); margin-left:-8px; }
+  .trust-note .avatars span:first-child{ margin-left:0; }
+
+  .hero-panel{ background:#fff; border:1px solid var(--line); border-radius:var(--r-xl); padding:26px; box-shadow:0 24px 70px rgba(16,24,40,.1); }
+  .panel-inner{ min-height:360px; border-radius:var(--r-lg); background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; padding:34px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; position:relative; }
+  .panel-inner::before{ content:""; position:absolute; width:230px; height:230px; border-radius:999px; background:rgba(255,255,255,.08); right:-60px; top:-55px; }
+  .panel-inner::after{ content:""; position:absolute; width:140px; height:140px; border-radius:999px; background:rgba(214,167,86,.16); left:-40px; bottom:-40px; }
+  .pill{ display:inline-flex; padding:8px 14px; border-radius:999px; background:rgba(255,255,255,.14); font-size:12.5px; font-weight:800; letter-spacing:.02em; position:relative; }
+  .panel-title{ font-size:30px; line-height:1.2; margin:22px 0 12px; font-weight:800; letter-spacing:-.8px; position:relative; }
+  .panel-body{ color:#D8E7FF; font-size:14.5px; position:relative; }
+  .panel-card{ position:relative; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:var(--r-md); padding:20px; }
+  .panel-card strong{ font-size:14px; letter-spacing:.02em; }
+  .panel-card p{ margin:8px 0 0; color:#D8E7FF; font-size:13.5px; }
+
+  /* ---------- section shell ---------- */
+  .section{ padding:88px 0; }
+  .section-white{ background:#fff; }
+  .section-title{ display:flex; align-items:flex-end; justify-content:space-between; gap:28px; margin-bottom:36px; }
+  .section-title h2{ font-size:36px; letter-spacing:-1.2px; line-height:1.15; margin:0; font-weight:800; }
+  .section-title p{ color:var(--muted); max-width:480px; margin:0; font-size:15px; }
+
+  /* ---------- bento grid: mission / vision / values ---------- */
+  .bento{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-auto-rows:minmax(128px,auto);
+    gap:18px;
+  }
+  .bento-tile{ border-radius:var(--r-lg); padding:30px; transition:transform .3s var(--ease), box-shadow .3s var(--ease); position:relative; overflow:hidden; }
+  .tile-light{ background:#fff; border:1px solid var(--line); }
+  .tile-light:hover{ transform:translateY(-4px); box-shadow:0 20px 44px -22px rgba(16,24,40,.16); }
+  .tile-dark{ background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; }
+  .tile-dark::after{ content:""; position:absolute; width:160px; height:160px; border-radius:999px; background:rgba(214,167,86,.18); right:-50px; bottom:-60px; }
+  .tile-dark:hover{ transform:translateY(-4px); box-shadow:0 20px 44px -18px rgba(27,54,93,.4); }
+
+  .tile-mission{ grid-column:1 / 3; grid-row:1 / 3; display:flex; flex-direction:column; justify-content:center; }
+  .tile-vision{ grid-column:3 / 5; grid-row:1 / 2; display:flex; flex-direction:column; justify-content:center; }
+  .tile-val-a{ grid-column:3 / 4; grid-row:2 / 3; }
+  .tile-val-b{ grid-column:4 / 5; grid-row:2 / 3; }
+  .tile-val-c{ grid-column:1 / 2; grid-row:3 / 4; }
+  .tile-val-d{ grid-column:2 / 3; grid-row:3 / 4; }
+  .tile-val-e{ grid-column:3 / 4; grid-row:3 / 4; }
+  .tile-val-f{ grid-column:4 / 5; grid-row:3 / 4; }
+
+  .number{ width:44px; height:44px; border-radius:14px; background:var(--soft); display:grid; place-items:center; color:var(--blue); font-weight:900; margin-bottom:16px; font-size:14px; }
+  .number.gold{ background:var(--gold-soft); color:#9C7A34; }
+  .number.on-dark{ background:rgba(255,255,255,.16); color:#fff; }
+  .number.sm{ width:34px; height:34px; border-radius:10px; font-size:12.5px; margin-bottom:12px; }
+
+  .tile-mission h3{ font-size:26px; margin:0 0 10px; font-weight:800; letter-spacing:-.6px; }
+  .tile-mission p{ margin:0; color:var(--muted); font-size:15px; max-width:440px; }
+  .tile-vision h3{ font-size:21px; margin:0 0 8px; font-weight:800; letter-spacing:-.4px; color:#fff; position:relative; }
+  .tile-vision p{ margin:0; color:#D8E7FF; font-size:13.8px; position:relative; max-width:440px; }
+  .bento-tile.tile-val-a h3, .bento-tile.tile-val-b h3, .bento-tile.tile-val-c h3, .bento-tile.tile-val-d h3, .bento-tile.tile-val-e h3, .bento-tile.tile-val-f h3{
+    font-size:16px; margin:0 0 6px; font-weight:700;
+  }
+  .bento-tile.tile-val-a p, .bento-tile.tile-val-b p, .bento-tile.tile-val-c p, .bento-tile.tile-val-d p, .bento-tile.tile-val-e p, .bento-tile.tile-val-f p{
+    font-size:13px; color:var(--muted); margin:0;
+  }
+
+  /* ---------- philosophy: single row ---------- */
+  .philosophy-head{ text-align:center; max-width:620px; margin:0 auto 40px; }
+  .philosophy-head .eyebrow{ justify-content:center; }
+  .philosophy-head h2{ font-size:34px; letter-spacing:-1px; margin:14px 0 12px; font-weight:800; }
+  .philosophy-head p{ color:var(--muted); font-size:15.5px; }
+  .steps-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .step{ background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:26px 22px; transition:.25s var(--ease); }
+  .step:hover{ transform:translateY(-4px); border-color:#C9D6EE; box-shadow:0 18px 38px -22px rgba(16,24,40,.15); }
+  .dot{ width:34px; height:34px; border-radius:999px; background:var(--brand); color:#fff; display:grid; place-items:center; font-weight:800; font-size:13.5px; margin-bottom:16px; }
+  .step strong{ display:block; font-size:15.5px; font-weight:700; margin-bottom:8px; }
+  .step p{ margin:0; color:var(--muted); font-size:13.5px; }
+
+  /* ---------- team ---------- */
+  .grid-4{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:var(--r-lg); padding:26px; transition:.3s var(--ease); }
+  .card:hover{ transform:translateY(-5px); box-shadow:0 20px 46px -20px rgba(16,24,40,.15); border-color:#DCE3EE; }
+  .avatar{ width:56px; height:56px; border-radius:18px; background:linear-gradient(135deg,#DBEAFE,#FDF2D0); margin-bottom:16px; display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--brand); font-size:17px; }
+  .team-role{ display:inline-block; font-size:11.5px; font-weight:800; color:var(--blue); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .card h3{ font-size:17px; margin:0 0 6px; font-weight:700; }
+  .card p{ margin:0; color:var(--muted); font-size:13.5px; }
+
+  /* ---------- partners ---------- */
+  .partners{ display:flex; gap:18px; flex-wrap:wrap; }
+  .partner{ flex:1; min-width:150px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px; text-align:center; color:#667085; font-weight:850; filter:grayscale(1); transition:.25s var(--ease); }
+  .partner:hover{ filter:grayscale(0); color:var(--brand); transform:translateY(-4px); box-shadow:0 16px 34px -18px rgba(16,24,40,.2); border-color:#DCE3EE; }
+
+  /* ---------- cta ---------- */
+  .cta{ background:linear-gradient(135deg,var(--brand),var(--blue)); color:#fff; border-radius:var(--r-xl); padding:56px; display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap; position:relative; overflow:hidden; }
+  .cta::before{ content:""; position:absolute; width:260px; height:260px; border-radius:999px; background:rgba(255,255,255,.07); right:-70px; bottom:-90px; }
+  .cta-text{ max-width:600px; position:relative; }
+  .cta h2{ font-size:34px; line-height:1.15; margin:10px 0 0; font-weight:800; letter-spacing:-1px; }
+  .cta p{ color:#D8E7FF; margin:10px 0 0; font-size:15.5px; }
+  .cta .eyebrow{ color:#BFDBFE; }
+
+  /* ---------- footer ---------- */
+  .footer{ background:var(--navy); color:#fff; padding:56px 0 30px; }
+  .footer-grid{ display:grid; grid-template-columns:1.3fr repeat(3,1fr); gap:36px; margin-bottom:36px; }
+  .footer p, .footer a{ color:#AAB4C5; font-size:14px; }
+  .footer a{ display:inline-block; margin-bottom:10px; transition:color .2s; }
+  .footer a:hover{ color:#fff; }
+  .footer h4{ color:#fff; font-size:13px; text-transform:uppercase; letter-spacing:.06em; margin:0 0 16px; font-weight:700; }
+  .footer-bottom{ border-top:1px solid rgba(255,255,255,.1); padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:13px; color:#7C8AA0; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid, .footer-grid{ grid-template-columns:1fr; }
+    .steps-row, .grid-4{ grid-template-columns:repeat(2,1fr); }
+    .bento{ grid-template-columns:repeat(2,1fr); }
+    .tile-mission{ grid-column:1 / 3; grid-row:auto; }
+    .tile-vision{ grid-column:1 / 3; grid-row:auto; }
+    .tile-val-a,.tile-val-b,.tile-val-c,.tile-val-d,.tile-val-e,.tile-val-f{ grid-column:span 1; grid-row:auto; }
+    .menu, .actions .btn-ghost{ display:none; }
+    .menu-toggle{ display:flex; align-items:center; justify-content:center; }
+    .h1{ font-size:38px; }
+    .section-title{ display:block; }
+    .section-title p{ margin-top:10px; }
+    .cta{ flex-direction:column; align-items:flex-start; }
+  }
+  @media (max-width:600px){
+    .section{ padding:60px 0; }
+    .hero{ padding:52px 0 40px; }
+    .h1{ font-size:32px; letter-spacing:-1px; }
+    .steps-row, .grid-4, .bento{ grid-template-columns:1fr; }
+    .tile-mission, .tile-vision{ grid-column:1 / 2; }
+    .cta{ padding:34px; }
+    .cta h2{ font-size:26px; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav" aria-label="Điều hướng chính">
+    <div class="container nav-inner">
+      <a class="logo" href="#top" aria-label="GEMIN">GE<span>MIN</span></a>
+      <div class="menu">
+        <a href="#">Home</a>
+        <a class="active" href="#top" aria-current="page">About</a>
+        <a href="#">Courses</a>
+        <a href="#">Resources</a>
+        <a href="#">Account</a>
+      </div>
+      <div class="actions">
+        <a class="btn btn-ghost" href="#">Đăng nhập</a>
+        <a class="btn btn-primary" href="#cta">Tư vấn giải pháp</a>
+        <button class="menu-toggle" aria-label="Mở menu" aria-expanded="false" id="menuBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B365D" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="container">
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#">Home</a>
+        <a class="active" href="#top">About</a>
+        <a href="#">Courses</a>
+        <a href="#">Resources</a>
+        <a href="#">Account</a>
+        <a href="#">Đăng nhập</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="container hero-grid">
+      <div class="reveal in">
+        <div class="eyebrow"><span class="sq"></span>About GEMIN</div>
+        <h1 class="h1">Nền tảng phát triển chuyên môn dành cho giáo viên.</h1>
+        <p class="lead">GEMIN được xây dựng với định hướng trở thành hệ sinh thái học tập trực tuyến cao cấp, giúp giáo viên, nhà giáo dục và tổ chức giáo dục nâng cao năng lực giảng dạy theo tiêu chuẩn hiện đại.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#mission">Khám phá GEMIN</a>
+        </div>
+        <div class="trust-note">
+          <span class="avatars"><span></span><span></span><span></span></span>
+          Được tin dùng bởi hàng nghìn giáo viên trên cả nước
+        </div>
+      </div>
+      <div class="hero-panel reveal in d1">
+        <div class="panel-inner">
+          <div>
+            <span class="pill">Professional Teacher Learning</span>
+            <h2 class="panel-title">Học tập có chiều sâu. Ứng dụng vào lớp học. Phát triển bền vững.</h2>
+            <p class="panel-body">GEMIN kết hợp nội dung chuyên môn, công nghệ giáo dục và trải nghiệm học tập linh hoạt để hỗ trợ giáo viên học tập suốt đời.</p>
+          </div>
+          <div class="panel-card">
+            <strong>Triết lý sản phẩm</strong>
+            <p>Premium, tối giản, dễ sử dụng và tập trung vào giá trị học tập thực tế.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- MISSION + VISION + VALUES — BENTO GRID -->
+    <section id="mission" class="section">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>Sứ mệnh, tầm nhìn &amp; giá trị cốt lõi</h2>
+          <p>Những gì định hướng cách GEMIN xây dựng nội dung, trải nghiệm học tập và giải pháp cho cộng đồng giáo dục.</p>
+        </div>
+
+        <div class="bento">
+          <article id="values" class="bento-tile tile-light tile-mission reveal">
+            <div class="number">01</div>
+            <h3>Sứ mệnh</h3>
+            <p>GEMIN trao quyền cho giáo viên thông qua các khóa học trực tuyến chất lượng cao, tài nguyên thực hành và hệ thống học tập linh hoạt, giúp mỗi giáo viên nâng cao năng lực chuyên môn và tạo ra tác động tích cực trong lớp học.</p>
+          </article>
+
+          <article class="bento-tile tile-dark tile-vision reveal d1">
+            <div class="number on-dark">02</div>
+            <h3>Tầm nhìn</h3>
+            <p>Trở thành nền tảng phát triển nghề nghiệp giáo viên theo tiêu chuẩn quốc tế — nơi nhà giáo học tập, cập nhật xu hướng và xây dựng năng lực giảng dạy bền vững.</p>
+          </article>
+
+          <article class="bento-tile tile-light tile-val-a reveal d2">
+            <div class="number sm gold">03</div>
+            <h3>Chất lượng học thuật</h3>
+            <p>Nội dung có cấu trúc, mục tiêu rõ ràng, gắn với thực tiễn giảng dạy.</p>
+          </article>
+          <article class="bento-tile tile-light tile-val-b reveal d2">
+            <div class="number sm gold">04</div>
+            <h3>Ứng dụng thực tiễn</h3>
+            <p>Công cụ và tình huống có thể áp dụng ngay vào lớp học.</p>
+          </article>
+
+          <article class="bento-tile tile-light tile-val-c reveal d3">
+            <div class="number sm">05</div>
+            <h3>Đổi mới trách nhiệm</h3>
+            <p>Ứng dụng công nghệ, AI một cách an toàn, có đạo đức.</p>
+          </article>
+          <article class="bento-tile tile-light tile-val-d reveal d3">
+            <div class="number sm">06</div>
+            <h3>Đồng hành bền vững</h3>
+            <p>Hỗ trợ học tập liên tục và phát triển dài hạn.</p>
+          </article>
+          <article class="bento-tile tile-light tile-val-e reveal d4">
+            <div class="number sm">07</div>
+            <h3>Chính trực</h3>
+            <p>Minh bạch nội dung, chất lượng và vận hành.</p>
+          </article>
+          <article class="bento-tile tile-light tile-val-f reveal d4">
+            <div class="number sm">08</div>
+            <h3>Chuẩn quốc tế</h3>
+            <p>Cập nhật phương pháp giảng dạy tiên tiến toàn cầu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <section id="philosophy" class="section section-white">
+      <div class="container">
+        <div class="philosophy-head reveal">
+          <div class="eyebrow"><span class="sq"></span>Learning Philosophy</div>
+          <h2>Triết lý học tập của GEMIN</h2>
+          <p>GEMIN tin rằng giáo viên học hiệu quả nhất khi nội dung có tính ứng dụng, lộ trình rõ ràng, phản hồi kịp thời và cộng đồng hỗ trợ chuyên môn.</p>
+        </div>
+        <div class="steps-row reveal d1">
+          <div class="step"><div class="dot">1</div><strong>Học theo năng lực</strong><p>Thiết kế theo mục tiêu năng lực cụ thể, dễ đo lường.</p></div>
+          <div class="step"><div class="dot">2</div><strong>Thực hành lớp học</strong><p>Ví dụ, checklist, case study áp dụng ngay.</p></div>
+          <div class="step"><div class="dot">3</div><strong>Theo dõi tiến bộ</strong><p>Quản lý tiến độ, hoàn thành và nhận chứng chỉ.</p></div>
+          <div class="step"><div class="dot">4</div><strong>Học tập suốt đời</strong><p>Cập nhật liên tục phương pháp và công nghệ.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="section">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>Đội ngũ GEMIN</h2>
+          <p>Kết hợp chuyên môn giáo dục, thiết kế trải nghiệm học tập, công nghệ và vận hành nền tảng số.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card reveal">
+            <div class="avatar">MA</div>
+            <span class="team-role">Founder &amp; CEO</span>
+            <h3>Nguyễn Minh Anh</h3>
+            <p>15 năm kinh nghiệm đào tạo giáo viên.</p>
+          </article>
+          <article class="card reveal d1">
+            <div class="avatar" style="background:linear-gradient(135deg,#E0E7FF,#FCE7F3)">QB</div>
+            <span class="team-role">Giám đốc học thuật</span>
+            <h3>Trần Quốc Bảo</h3>
+            <p>Chuyên gia phát triển chương trình đào tạo.</p>
+          </article>
+          <article class="card reveal d2">
+            <div class="avatar" style="background:linear-gradient(135deg,#DCFCE7,#DBEAFE)">HN</div>
+            <span class="team-role">Trải nghiệm học tập</span>
+            <h3>Lê Thị Hồng Nhung</h3>
+            <p>Thiết kế trải nghiệm học tập cho giáo viên bận rộn.</p>
+          </article>
+          <article class="card reveal d3">
+            <div class="avatar" style="background:linear-gradient(135deg,#FDF2D0,#DBEAFE)">ĐH</div>
+            <span class="team-role">Công nghệ</span>
+            <h3>Phạm Đức Huy</h3>
+            <p>Phát triển nền tảng mở rộng, bảo mật.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section id="partners" class="section section-white">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>Đối tác đồng hành</h2>
+          <p>Kết nối với trường học, tổ chức giáo dục, đơn vị đào tạo và cộng đồng chuyên gia.</p>
+        </div>
+        <div class="partners reveal" aria-label="Danh sách logo đối tác">
+          <div class="partner">EduFuture</div>
+          <div class="partner">Teacher Lab</div>
+          <div class="partner">Global School</div>
+          <div class="partner">Learning Hub</div>
+          <div class="partner">STEM Center</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta" class="section">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="cta-text">
+            <div class="eyebrow">Đồng hành cùng GEMIN</div>
+            <h2>Sẵn sàng xây dựng lộ trình phát triển giáo viên?</h2>
+            <p>Khám phá giải pháp học tập trực tuyến dành cho giáo viên, tổ chức giáo dục và đội ngũ học thuật.</p>
+          </div>
+          <a class="btn btn-white" href="#">Khám phá khóa học</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="color:#fff">GE<span>MIN</span></div>
+          <p style="margin-top:14px;max-width:280px">Nền tảng học tập trực tuyến dành cho giáo viên, nhà giáo dục và tổ chức giáo dục.</p>
+        </div>
+        <div>
+          <h4>Website</h4>
+          <a href="#">Home</a><br><a href="#top">About</a><br><a href="#">Courses</a>
+        </div>
+        <div>
+          <h4>Tài nguyên</h4>
+          <a href="#">Blog</a><br><a href="#">Tin tức</a><br><a href="#">Tài liệu học tập</a>
+        </div>
+        <div>
+          <h4>Liên hệ</h4>
+          <p style="margin:0">hello@gemin.edu.vn<br>TP. Hồ Chí Minh, Việt Nam</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GEMIN. Bảo lưu mọi quyền.</span>
+        <span>Được xây dựng cho người dạy học.</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal:not(.in)');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:.12 });
+  revealEls.forEach(el=>io.observe(el));
+
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', ()=>{
+    const open = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+</body>
+</html>
